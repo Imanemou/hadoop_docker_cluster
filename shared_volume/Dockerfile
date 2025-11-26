@@ -1,0 +1,10 @@
+# On part de l'image Hadoop master
+FROM bde2020/hadoop-namenode:2.0.0-hadoop2.7.4-java8
+
+# On passe en root pour installer des paquets
+USER root
+
+# Installer Python 3 et pip
+RUN apt-get update && \
+    apt-get install -y python3 python3-pip && \
+    apt-get clean

@@ -1,0 +1,20 @@
+version: "3"
+services:
+  hadoop-master:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop2.7.4-java8
+    container_name: hadoop-master
+    environment:
+      - CLUSTER_NAME=hadoop-cluster
+    ports:
+      - "8088:8088"
+      - "9000:9000"
+      - "9870:9870"
+    volumes:
+      - ./data/master:/hadoop/dfs/name
+      - ./shared:/shared
+    networks:
+      - hadoop-network
+
+networks:
+  hadoop-network:
+    driver: bridge
